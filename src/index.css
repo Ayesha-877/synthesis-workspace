@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+@import "tailwindcss";
+
+:root {
+  --ink: #0F1117;
+  --ink-secondary: #4A5065;
+  --ink-tertiary: #8B91A7;
+  --surface: #F7F8FC;
+  --surface-raised: #FFFFFF;
+  --border: #E2E5EF;
+  --accent: #2D5BE3;
+  --accent-soft: #EEF2FD;
+  --accent-green: #1A7F5A;
+  --accent-green-soft: #E8F5F0;
+  --accent-amber: #B45309;
+  --accent-amber-soft: #FEF3C7;
+  --danger: #C0392B;
+  --danger-soft: #FDEEEC;
+}
+
+[data-theme="dark"] {
+  --ink: #E8E9F0;
+  --ink-secondary: #A8ADC2;
+  --ink-tertiary: #6B7088;
+  --surface: #14161F;
+  --surface-raised: #1B1E2B;
+  --border: #2A2E3F;
+  --accent: #5B7FFF;
+  --accent-soft: #1E2540;
+  --accent-green: #34C896;
+  --accent-green-soft: #15302A;
+  --accent-amber: #E0A332;
+  --accent-amber-soft: #3A2F14;
+  --danger: #E0625A;
+  --danger-soft: #3A1F1E;
+}
+
+[data-theme="dark"] body {
+  background: var(--surface);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root { height: 100vh; display: flex; flex-direction: column; }
+
+.serif { font-family: 'DM Serif Display', serif; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* Visible keyboard focus states for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.mobile-notice { display: none; }
+
+@media (max-width: 860px) {
+  .desktop-app { display: none !important; }
+  .mobile-notice { display: flex !important; }
+}
